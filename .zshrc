@@ -8,9 +8,6 @@ fi
 # Keep PATH free of duplicate entries
 typeset -U path PATH
 
-# Live as-you-type completion menu (must load before compinit / oh-my-zsh)
-source $HOME/.oh-my-zsh/custom/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh
-
 # ---------- PATH ----------
 export PATH="$HOME/.local/bin:$HOME/.emacs.d/bin:$PATH"
 export ANDROID_HOME="$HOME/Android/Sdk"
@@ -61,11 +58,11 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
-# ---------- Completion (zsh-autocomplete) ----------
-zstyle ':autocomplete:*' min-input 1
+# ---------- Completion (Tab) ----------
+zstyle ':completion:*' menu select                          # arrow-key menu on Tab
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'      # case-insensitive
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}        # coloured entries
 zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
-bindkey '^I' menu-select
-bindkey -M menuselect '^I' menu-complete
 
 # ---------- Functions ----------
 # Pick directories with fzf and open them in an editor (default: nvim)
@@ -90,9 +87,5 @@ alias python=python3
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# Syntax highlighting (loaded last). Its harmless "unhandled ZLE widget" notice
-# about zsh-autocomplete's lazily-created widgets is filtered out; real errors still show.
-_fsh_log="${TMPDIR:-/tmp}/fsh-$$.log"
-source $ZSH/custom/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh 2>"$_fsh_log"
-grep -v "unhandled ZLE widget" "$_fsh_log" >&2
-rm -f "$_fsh_log"; unset _fsh_log
+# Syntax highlighting (loaded last)
+source $ZSH/custom/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
